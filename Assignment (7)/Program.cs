@@ -23,15 +23,19 @@ namespace Assignment__7_
             #endregion
 
             #region Question 2
-                //a) Parent class: Shipment
-                //b) Child class: ExpressShipment
-                //c) Inherited members: ExpressShipment inherits the TrackingCode property from Shipment.So it has both TrackingCode(inherited) and its own ExtraFee.
-                //d) Why inheritance is better than duplicating code:
-                //Reuse: common members like TrackingCode are written once in the parent and shared by all child classes.
-                //Easier maintenance: a change or bug fix in the parent applies to every child automatically.
-                //Less code and fewer errors: no repeated code that can get out of sync.
-                //Logical structure: it shows the "is-a" relationship (an ExpressShipment is a Shipment) and makes adding new types easy.
+            //a) Parent class: Shipment
+            //b) Child class: ExpressShipment
+            //c) Inherited members: ExpressShipment inherits the TrackingCode property from Shipment.So it has both TrackingCode(inherited) and its own ExtraFee.
+            //d) Why inheritance is better than duplicating code:
+            //Reuse: common members like TrackingCode are written once in the parent and shared by all child classes.
+            //Easier maintenance: a change or bug fix in the parent applies to every child automatically.
+            //Less code and fewer errors: no repeated code that can get out of sync.
+            //Logical structure: it shows the "is-a" relationship (an ExpressShipment is a Shipment) and makes adding new types easy.
             #endregion
+            #endregion
+
+            #region Part 02 : Practical
+
             #endregion
         }
     }
