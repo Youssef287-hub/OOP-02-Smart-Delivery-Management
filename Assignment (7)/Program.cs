@@ -35,8 +35,131 @@ namespace Assignment__7_
             #endregion
 
             #region Part 02 : Practical
+            DeliveryCenter center = Retry(() => new DeliveryCenter(ReadText("Enter center name: ")));
 
-            #endregion
+            // 3 + 6) Create one StandardShipment (reading its data from the user)
+            Console.WriteLine("\n--- Standard Shipment ---");
+            StandardShipment standard = Retry(() =>
+            {
+                ReadCommon(out string code, out string desc, out decimal weight,
+                           out decimal fee, out DeliveryAddress address);
+                return new StandardShipment(code, desc, weight, fee, address);
+            });
+
+            // 4 + 6) Create one ExpressShipment
+            Console.WriteLine("\n--- Express Shipment ---");
+            ExpressShipment express = Retry(() =>
+            {
+                ReadCommon(out string code, out string desc, out decimal weight,
+                           out decimal fee, out DeliveryAddress address);
+                decimal extra = ReadDecimal("Extra fee: ");
+                return new ExpressShipment(code, desc, weight, fee, address, extra);
+            });
+
+            // 5 + 6) Create one InternationalShipment
+            Console.WriteLine("\n--- International Shipment ---");
+            InternationalShipment international = Retry(() =>
+            {
+                ReadCommon(out string code, out string desc, out decimal weight,
+                           out decimal fee, out DeliveryAddress address);
+                // TODO: read the extra InternationalShipment properties here
+                return new InternationalShipment(code, desc, weight, fee, address);
+            });
+
+            // 7) Add the shipments to the delivery center
+            Console.WriteLine();
+            Console.WriteLine(center.AddShipment(standard) ? "Standard shipment added." : "Could not add standard shipment.");
+            Console.WriteLine(center.AddShipment(express) ? "Express shipment added." : "Could not add express shipment.");
+            Console.WriteLine(center.AddShipment(international) ? "International shipment added." : "Could not add international shipment.");
+
+            // 8) Print all shipments
+            Console.WriteLine();
+            center.PrintAllShipments();
+
+            // 9) Search using the tracking code indexer
+            Console.WriteLine();
+            string searchCode = ReadText("Enter a tracking code to search for: ");
+            Shipment_Class found = center[searchCode];
+            if (found != null)
+            {
+                Console.WriteLine("Shipment found:");
+                found.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            // 10) Remove one shipment using its tracking code
+            Console.WriteLine();
+            string removeCode = ReadText("Enter a tracking code to remove: ");
+            Console.WriteLine(center.RemoveShipment(removeCode) ? "Shipment removed." : "Shipment not found, nothing removed.");
+
+            // 11) Print the remaining shipments
+            Console.WriteLine();
+            center.PrintAllShipments();
+        }
+
+        // ---------- Input helpers ----------
+
+        // Keeps asking until the object is created without a validation error.
+        private static T Retry<T>(Func<T> create)
+        {
+            while (true)
+            {
+                try
+                {
+                    return create();
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine($"Invalid input: {ex.Message} Please try again.\n");
+                }
+            }
+        }
+
+        private static string ReadText(string prompt)
+        {
+            Console.Write(prompt);
+            return Console.ReadLine();
+        }
+
+        private static decimal ReadDecimal(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (decimal.TryParse(Console.ReadLine(), out decimal value))
+                    return value;
+                Console.WriteLine("Please enter a valid number.");
+            }
+        }
+
+        private static void ReadCommon(out string code, out string desc, out decimal weight,
+                                       out decimal fee, out DeliveryAddress address)
+        {
+            code = ReadText("Tracking code: ");
+            desc = ReadText("Description: ");
+            weight = ReadDecimal("Weight (kg): ");
+            fee = ReadDecimal("Delivery fee: ");
+
+            string street = ReadText("Street: ");
+            string city = ReadText("City: ");
+            string country = ReadText("Country: ");
+            address = new DeliveryAddress(street, city, country);
         }
     }
+
+    // TEMPORARY PLACEHOLDER: the InternationalShipment spec is not visible yet.
+    // Delete this class and use the real one once you send its requirements.
+    public class InternationalShipment : Shipment_Class
+    {
+        public InternationalShipment(string trackingCode, string description, decimal weight,
+                                     decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+            #endregion
+    }
+    
 }

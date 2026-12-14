@@ -31,6 +31,9 @@ namespace Assignment__7_
         public decimal Weight { get; set; }
         public decimal DeliveryFee { get; set; }
         public DeliveryAddress Destination { get; set; }
+        private const decimal RatePerKg = 2.5m;
+
+        public virtual decimal EstimatedCost => DeliveryFee + (Weight * RatePerKg);
 
     }
 }
